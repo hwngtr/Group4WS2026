@@ -1,0 +1,22 @@
+{
+  "rule": "CJKVI is authoritative; YiBai is fallback only when the character is absent from CJKVI.",
+  "yibai_source": "resources/ids_sources/yibai-ids/ids_lv2.txt",
+  "cjkvi_source": "resources/ids_sources/cjkvi-ids/ids.txt",
+  "yibai_lines_loaded": 102033,
+  "cjkvi_lines_loaded": 88937,
+  "yibai_unique_characters": 102033,
+  "cjkvi_unique_characters": 88937,
+  "characters_present_in_both": 87905,
+  "characters_added_from_yibai": 14128,
+  "merged_records_written": 103050,
+  "overlap_differences_reported": 23251,
+  "records_by_source": {
+    "CJKVI": 88937,
+    "YiBai fallback": 14113
+  },
+  "outputs": {
+    "merged": "resources/ids/ids_merged.tsv",
+    "conflicts": "resources/ids/ids_conflicts.tsv",
+    "report": "resources/ids/merge_report.json"
+  }
+}
