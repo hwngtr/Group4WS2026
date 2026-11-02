@@ -1,0 +1,16 @@
+{
+  "threshold": 0.5,
+  "prediction_confidence_threshold": 0.25,
+  "counts": {
+    "gt": 1550,
+    "pred": 1542,
+    "matched_iou_0_5": 1526,
+    "missed_gt": 24,
+    "unmatched_predictions": 16,
+    "low_iou_overlap_candidates": 16,
+    "no_overlap_candidates": 24,
+    "derived_precision": 0.9896238651102465,
+    "derived_recall": 0.984516129032258
+  },
+  "caveat": "Greedy one-to-one matching of saved predictions; candidate categories require visual confirmation. These counts are not Ultralytics AP metrics."
+}

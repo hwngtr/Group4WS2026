@@ -1,0 +1,13 @@
+{
+  "source": "/data/shared/project2026/nom-detection-testset",
+  "evaluation_copy": "/data/projectg4/nom-ocr-project/evaluations/nom-detection-testset-20261102/dataset",
+  "split": "test",
+  "images": 86,
+  "labels": 86,
+  "objects": 13549,
+  "max_objects_per_image": 222,
+  "class_ids": [
+    0.0
+  ],
+  "source_data_modified": false
+}
