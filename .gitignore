@@ -1,0 +1,13 @@
+datasets/
+runs/
+weights/
+logs/
+*.jpg
+*.pt
+*.ckpt
+*.cache
+__pycache__/
+*.py[cod]
+.venv*/
+resources/ids_sources/
+evaluations/*/dataset/
