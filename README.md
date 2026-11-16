@@ -28,7 +28,6 @@ Detection, five-page Nakagawa test split, 1280 px:
 |---|---:|---:|---:|---:|
 | Week 3 detector | 0.9431 | 0.9432 | 0.9602 | 0.7004 |
 | Week 4 fine-tune | 0.9949 | 0.9806 | 0.9940 | 0.8379 |
-| 1536 refinement | 0.9922 | 0.9849 | 0.9938 | 0.8464 |
 
 Detection, 86-page shared test set, test-only:
 
@@ -36,7 +35,12 @@ Detection, 86-page shared test set, test-only:
 |---|---:|---:|
 | Week 3 · 1280 | 0.9488 | 0.6402 |
 | Week 4 · 1280 | 0.9767 | 0.7486 |
-| Refinement · 1280 | 0.9793 | 0.7502 |
+
+Optional, not adopted: a 1536 px refinement of the Week 4 checkpoint adds recall
+and loses precision (+0.0016 mAP50–95 at 1280 px, +17 unmatched predictions).
+Its metrics stay in `evaluations/week3-week4-nakagawa-test-20261102/highres-refine-v1/`.
+Running any checkpoint at 1536 px lowers every metric, so 1280 is the production
+inference size.
 
 IDS lookup coverage over 38,613 line labels: 453,227 / 460,432 characters =
 98.4352 %. Coverage is dictionary lookup on transcribed text, not recognition
