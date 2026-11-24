@@ -29,7 +29,7 @@ Alignment and confidence-weighted training
 | 4 | Detector fine-tuning and error analysis | Done, measured |
 | 5 | Expanded IDS, corpus coverage, unlabeled crops | Done |
 | 6 | LitBTTR forward pass, logits and detector handoff | Done |
-| 7 | Bidirectional decoding and Unicode lookup | Pending |
+| 7 | Bidirectional decoding and full recognition pipeline | Done, validated |
 | 8 | Midterm presentation | Pending |
 | 9–11 | Sequence alignment | Pending |
 | 12–15 | Pseudo-labeling, training and integration | Pending |
@@ -230,20 +230,92 @@ into the prefix and continue until a stopping condition.
 
 Full IDS decoding is deferred to Week 7.
 
-## Week 7 — Recognition III
+## Week 7 - Recognition III
 
-Planned work:
+### Decoder verification
 
-- Implement greedy autoregressive decoding.
-- Implement bidirectional decoding.
-- Calculate own and cross-direction log-probability scores.
-- Validate greedy and bidirectional decoding fixtures.
-- Compare decoded tokens with the instructor's reference notebook.
-- Deduplicate identical token sequences.
-- Map IDS predictions to Unicode candidate lists.
-- Run recognition over the complete detector handoff.
-- Inspect ambiguous and unmatched IDS predictions.
-- Prepare the combined pipeline demo and midterm slides.
+| Test | Result |
+|---|---|
+| Greedy fixtures | 4/4 passed |
+| Bidirectional fixtures | 4/4 passed |
+| Batch decoding | Passed |
+| Reference L2R token match | 10/10 |
+| Reference R2L token match | 10/10 |
+| Reference final token match | 10/10 |
+
+### Recognition configuration
+
+- Recognizer: LitBTTR.
+- Bidirectional greedy decoding with cross-scoring.
+- Vocabulary: 472 tokens.
+- Batch size: 16.
+- Maximum decoding length: 63.
+- Length normalization alpha: 1.0.
+- Existing YOLO predictions reused.
+- Crops generated in memory.
+- Token sequences deduplicated before Unicode lookup.
+
+### Full pipeline results
+
+| Metric | Result |
+|---|---:|
+| Pages processed | 2,953 |
+| Input detector boxes | 472,338 |
+| Recognition records | 472,338 |
+| Missing boxes | 0 |
+| Duplicate box IDs | 0 |
+| Single candidate | 378,697 |
+| Ambiguous | 50,048 |
+| Unmatched | 43,593 |
+| Direction agreement | 320,241 |
+| L2R wins on disagreement | 72,061 |
+| R2L wins on disagreement | 80,036 |
+| L2R maximum-length cases | 9 |
+| R2L maximum-length cases | 2 |
+
+At least one Unicode candidate was found for 90.77% of
+detector boxes. This is dictionary match coverage, not OCR
+recognition accuracy.
+
+### Validation and demo
+
+- All 2,953 pages validated.
+- All 472,338 detector boxes preserved.
+- Output checksums verified.
+- Directional scores and Unicode mappings verified.
+- Interactive HTML page-level demo completed.
+- Full pipeline validation: PASSED.
+
+### Source files
+
+- week7_greedy.py
+- test_week7_greedy.py
+- week7_bidirectional.py
+- test_week7_bidirectional.py
+- week7_compare_reference.py
+- week7_ids_lookup.py
+- week7_inference.py
+- week7_contact_sheet.py
+- week7_pipeline.py
+- week7_full.sbatch
+- validate_week7.py
+- week7_demo.py
+- week7_finalize.py
+
+### Limitations
+
+- Detector errors propagate into recognition.
+- Ambiguous Unicode candidates are preserved.
+- Unmatched IDS predictions are preserved.
+- Ground-truth alignment has not been performed.
+- Recognition accuracy has not been measured.
+- Full beam-search ablation has not been performed.
+
+Generated predictions, checkpoints and private configuration
+remain outside Git.
+
+Midterm presentation preparation is pending.
+
 
 ## Repository layout
 
