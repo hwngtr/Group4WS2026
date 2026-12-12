@@ -16,3 +16,4 @@ private_configs/
 obsidian-notes/
 logs/
 metrics/
+.agents/
