@@ -42,7 +42,14 @@ The course rules split code from data. Hand-written code stays under `/home`. Ru
 
 ## Reproduce a week
 
-Each Slurm script in `scripts/` exports `LAB_WORKSPACE`, `COURSE_REPOSITORY` and `ALT_REPO`, adds both source trees to `PYTHONPATH`, and uses the shared course virtualenv. Submit one with `sbatch scripts/<job>.sbatch`.
+Each Slurm script in `scripts/` takes `LAB_WORKSPACE` and `COURSE_REPOSITORY` from your shell and takes the repository root from `SLURM_SUBMIT_DIR`, so submit from the repository root. The scripts add both source trees to `PYTHONPATH` and use the shared course virtualenv. Pass the log paths at submit time:
+
+```bash
+export LAB_WORKSPACE=/data/projectg4/alternativ/lab-exercise
+export COURSE_REPOSITORY=/data/projectg4/project-ws2026-week6
+mkdir -p "$LAB_WORKSPACE/logs"
+sbatch --output="$LAB_WORKSPACE/logs/%x-%j.out" --error="$LAB_WORKSPACE/logs/%x-%j.err" scripts/<job>.sbatch
+```
 
 Run the tests with:
 
@@ -55,6 +62,12 @@ COURSE_REPOSITORY=/data/projectg4/project-ws2026-week6 PYTHONPATH=src:$COURSE_RE
 ## Slides
 
 Two Slidev decks live in `slides/`. `midterm/` holds the Week 8 talk. `progress/` holds the weekly progress slides. Each deck has its own `package.json`. Run `pnpm install` and then `pnpm dev` inside the deck directory.
+
+## Sources
+
+- Course repository: `ntcuong2103/project-ws2026` (handouts, `nom_ocr_lab` utilities, fixtures and the bundled `nom-ids` dictionary).
+- Recognizer code: `ntcuong2103/nom-ids`, branch `project-2026`, commit `64be114`, including the reference notebook `evaluate.ipynb`.
+- Week 5 readings: Morioka, "CHISE: Character Processing Based on Character Ontology" (2008), and Zhang et al., "Radical analysis network for zero-shot learning in printed Chinese character recognition" (2018).
 
 ## What we leave out
 

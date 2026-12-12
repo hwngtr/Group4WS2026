@@ -320,7 +320,6 @@ def write_summary(
         "top_decoded_ids": top,
         "elapsed_seconds": elapsed,
         "boxes_per_second": accumulator.boxes / elapsed if elapsed > 0 else 0.0,
-        "pages": pages,
     }
     path_json.parent.mkdir(parents=True, exist_ok=True)
     path_json.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

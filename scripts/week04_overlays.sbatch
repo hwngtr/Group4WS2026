@@ -8,14 +8,13 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=00:40:00
-#SBATCH --output=/data/projectg4/alternativ/lab-exercise/logs/%x-%j.out
-#SBATCH --error=/data/projectg4/alternativ/lab-exercise/logs/%x-%j.err
 # CPU-only work: no GRES line, so this holds no GPU slice.
 set -euo pipefail
-export LAB_WORKSPACE=/data/projectg4/alternativ/lab-exercise
-export COURSE_REPOSITORY=/data/projectg4/project-ws2026-week6
-export ALT_REPO=/home/projectg4/alternativ
-export PYTHONPATH="$ALT_REPO/src:$COURSE_REPOSITORY/src"
+: "${LAB_WORKSPACE:?Export LAB_WORKSPACE before submitting}"
+: "${COURSE_REPOSITORY:?Export COURSE_REPOSITORY before submitting}"
+: "${SLURM_SUBMIT_DIR:?Submit from the repository root}"
+export ALT_REPO="${ALT_REPO:-$SLURM_SUBMIT_DIR}"
+export PYTHONPATH="$ALT_REPO/src:$COURSE_REPOSITORY/src${PYTHONPATH:+:$PYTHONPATH}"
 PY="$COURSE_REPOSITORY/.venv/bin/python"
 HANDOFF="$LAB_WORKSPACE/predictions/week04-nomnaocr"
 

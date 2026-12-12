@@ -32,12 +32,14 @@ layout: cover
 </div>
 
 <!--
-0:00-0:30. One sentence: we rebuilt the whole pipeline from scratch, and today we show what is measured, what is not, and how we get from boxes to labels.
+0:00-0:20. One sentence: we rebuilt the whole pipeline from scratch, and today we show what is measured, what is not, and how we get from boxes to labels.
 -->
+
 
 ---
 layout: default
 class: team
+
 ---
 
 <div class="eyebrow">// Required slide · each member presents their own row</div>
@@ -55,12 +57,14 @@ class: team
 | [Member 5] | [role] | TODO: contribution |
 
 <!--
-1-2 min total, ~15 s each. The rubric is the row itself: role plus a concise contribution for Weeks 1-7. Do not read the table, let each person say their own line.
+0:20-1:35. About 15 s per member. The rubric is the row itself: role plus a concise contribution for Weeks 1-7. Do not read the table. Let each person say their own line.
 -->
+
 
 ---
 layout: default
 class: problem
+
 ---
 
 <div class="eyebrow">// The problem</div>
@@ -96,12 +100,14 @@ class: problem
 </div>
 
 <!--
-0:30-2:00. The 0 in the third metric is the whole reason Weeks 9-11 exist. Emphasise that we never assign a character to a box by position.
+1:35-2:35. The 0 in the third metric is the whole reason Weeks 9-11 exist. Emphasise that we never assign a character to a box by position.
 -->
+
 
 ---
 layout: default
 class: pipeline
+
 ---
 
 <div class="eyebrow">// Where we are</div>
@@ -134,51 +140,21 @@ class: pipeline
 </div>
 
 <!--
-2:00-3:00. Walk the flow left to right, then point at the gap. One line: everything before Align is done, everything after it is the rest of the course.
+2:35-3:20. Walk the flow left to right, then point at the gap. One line: everything before Align is done, everything after it is the rest of the course.
 -->
+
 
 ---
 layout: default
 class: contract
----
-
-<div class="eyebrow">// How the work is organised</div>
-
-# Two roots, one rule
-
-<div class="cols">
-<div>
-
-| Where | What lives there |
-| --- | --- |
-| `/home/projectg4/alternativ` | code, scripts, tests, notebooks, small reports |
-| `/data/projectg4/alternativ/lab-exercise` | datasets, models, weights, predictions, logs |
-| `/data/shared/project2026` | course data, **read-only** |
-
-</div>
-<div class="card">
-
-### Why it matters
-
-- `/home` is 100% full: generated data must never land there.
-- Weights, predictions and private configuration never enter Git.
-- Every artifact in this talk is traceable to a Slurm job and a path.
-
-<div class="mono small">git status → clean, always</div>
-
-</div>
-</div>
-
-<!--
-3:00-3:30. Short. This is the habit that makes everything else reproducible, not a topic of its own.
--->
 
 ---
 layout: default
 class: detection
+
 ---
 
-<div class="eyebrow">// Detection I · Weeks 3</div>
+<div class="eyebrow">// Detection I · Week 3</div>
 
 # Train the detector on MTH, then ablate
 
@@ -194,7 +170,7 @@ class: detection
 
 - Converted MTH annotations to normalized YOLO rows.
 - One class: *character*.
-- Controlled ablations instead of one lucky run.
+- 20 epochs at imgsz 1280 and batch 4, on a 10GB slice. The COCO-format row is the control.
 
 </div>
 <div class="card">
@@ -210,25 +186,29 @@ class: detection
 <div class="mono small muted">// jobs 3216 (train) · 3217 (evaluate) · A100 10GB slice</div>
 
 <!--
-3:30-5:00. Name the metric meanings quickly: mAP50 is generous, mAP50-95 is the strict one. The COCO-format baseline row shows the pipeline was wired correctly before any tuning; it is not the group's model.
+3:20-4:35. Name the metric meanings quickly: mAP50 is generous, mAP50-95 is the strict one. The COCO-format baseline row shows the pipeline was wired correctly before any tuning; it is not the group's model.
 -->
+
 
 ---
 layout: default
 class: detection
+
 ---
 
 <div class="eyebrow">// Detection II · Week 4</div>
 
 # Fine-tune on Nôm, then evaluate on two sets
 
-| Model | Nakagawa test mAP50 | Nakagawa test mAP50–95 | NomNaOCR-86 mAP50–95 |
-| --- | ---: | ---: | ---: |
-| **Our fine-tuned YOLO** | **0.9940** | **0.8707** | **0.7826** |
+| Evaluation | Precision | Recall | mAP50 | mAP50–95 |
+| --- | ---: | ---: | ---: | ---: |
+| Nakagawa test, Week 4 model | 0.9929 | 0.9935 | **0.9940** | **0.8707** |
+| NomNaOCR-86, Week 3 model | 0.9903 | 0.9841 | 0.9943 | 0.6467 |
+| NomNaOCR-86, Week 4 model | 0.9856 | 0.9844 | 0.9944 | **0.7826** |
 
 <div class="metric-row">
-  <div class="metric accent"><div class="value">0.9940</div><div class="label">mAP50 on Nakagawa test</div></div>
-  <div class="metric accent"><div class="value">0.8707</div><div class="label">mAP50–95 on Nakagawa test</div></div>
+  <div class="metric accent"><div class="value">0.8707</div><div class="label">mAP50–95, Nakagawa test</div></div>
+  <div class="metric accent"><div class="value">+0.136</div><div class="label">mAP50–95 on the 86-page set after fine-tuning</div></div>
   <div class="metric"><div class="value">467,276</div><div class="label">boxes in the handoff</div></div>
 </div>
 
@@ -239,12 +219,14 @@ The handoff is **complete by construction**: 2,953 pages, 2,953 label files, 0 m
 </div>
 
 <!--
-5:00-6:30. This slide is about our run: 0.9940 mAP50 and 0.8707 mAP50-95 on Nakagawa test, 0.7826 on the 86-page set. Handoff completeness is the part Week 7 depends on.
+4:35-5:50. This slide is about our run: 0.9940 mAP50 and 0.8707 mAP50-95 on Nakagawa test, 0.7826 on the 86-page set. Handoff completeness is the part Week 7 depends on.
 -->
+
 
 ---
 layout: default
 class: recognition
+
 ---
 
 <div class="eyebrow">// Recognition I · Week 5</div>
@@ -281,12 +263,14 @@ An **IDS** is a prefix expression: an operator names the layout, then its operan
 </div>
 
 <!--
-6:30-8:00. Spell 洪 out loud. The 0 is the important part: closure was audited before any forward pass, so no character is unreachable in principle.
+5:50-7:00. Spell 洪 out loud. The 0 is the important part: closure was audited before any forward pass, so no character is unreachable in principle.
 -->
+
 
 ---
 layout: default
 class: recognition
+
 ---
 
 <div class="eyebrow">// Recognition I · Week 5 · coverage</div>
@@ -314,12 +298,14 @@ The naive reading "we lose 1.6% of the corpus" is wrong. No ideograph lacks an I
 </div>
 
 <!--
-8:00-9:30. This slide is the template for every percentage later: ask what kind of thing is missing before believing the headline.
+7:00-8:10. This slide is the template for every percentage later: ask what kind of thing is missing before believing the headline.
 -->
+
 
 ---
 layout: default
 class: recognition
+
 ---
 
 <div class="eyebrow">// Recognition II · Week 6</div>
@@ -355,12 +341,14 @@ A well-formed expanded IDS *begins* with an operator when compound, and never en
 </div>
 
 <!--
-9:30-11:00. This is why Week 7 needs both directions: the L2R first step is nearly content-free, the R2L first step is real evidence.
+8:10-9:20. This is why Week 7 needs both directions: the L2R first step is nearly content-free, the R2L first step is real evidence.
 -->
+
 
 ---
 layout: default
 class: decoder
+
 ---
 
 <div class="eyebrow">// Recognition III · Week 7</div>
@@ -397,12 +385,14 @@ alpha = 1.0, tie keeps L2R
 </div>
 
 <!--
-11:00-12:30. The identity is the proof the scoring is right. The rounding consequence is a good "we checked the boring thing" moment.
+9:20-10:35. The identity is the proof the scoring is right. The rounding consequence is a good "we checked the boring thing" moment.
 -->
+
 
 ---
 layout: default
 class: results
+
 ---
 
 <div class="eyebrow">// Recognition III · full handoff</div>
@@ -430,12 +420,14 @@ class: results
 </div>
 
 <!--
-12:30-14:00. Lead with the cross-check, not the percentages. Say explicitly: we cannot compute character accuracy here, and we do not.
+10:35-12:00. Lead with the cross-check, not the percentages. Say explicitly: we cannot compute character accuracy here, and we do not.
 -->
+
 
 ---
 layout: default
 class: results
+
 ---
 
 <div class="eyebrow">// Ablation · one page, 97 boxes</div>
@@ -455,12 +447,14 @@ class: results
 <div class="mono small muted">// small sample: decoder-behaviour evidence, not a benchmark</div>
 
 <!--
-14:00-14:40. Optional slide, cut it if time is short. One line: the second direction earns its place modestly.
+12:00-12:40. Optional slide, cut it if time is short. One line: the second direction earns its place modestly.
 -->
+
 
 ---
 layout: default
 class: errors
+
 ---
 
 <div class="eyebrow">// Error analysis · concrete cases</div>
@@ -478,6 +472,8 @@ class: errors
 
 ### Failure modes we can name
 
+- **Detection misses are tiny or at the edge.** On the 86-page set, 131 of 13,549 ground-truth boxes are missed. 24% of the misses are very short boxes, against 3% of all boxes. 14.5% touch a page edge, against 0.5%.
+- **False positives are weak.** 178 unmatched predictions. 52% are tiny boxes. 97% have confidence below 0.8, and none is above 0.9.
 - **Unmatched, 9.25%** is the largest bucket: structurally plausible, absent from the dictionary.
 - **Repeats**: length normalization rewards long confident repeats (`說說說`, `來來` in the reference).
 - **Length cap**: 2 dictionary characters need 95 and 81 tokens, more than `max_length = 63`.
@@ -495,41 +491,18 @@ class: errors
 </div>
 
 <!--
-14:40-15:30 if kept. The unmatched rate is the honest headline weakness, and it is the motivation for Weeks 9-11.
+12:40-14:00. The unmatched rate is the honest headline weakness, and it is the motivation for Weeks 9-11.
 -->
+
 
 ---
 layout: default
 class: failures
----
-
-<div class="eyebrow">// Honest failures</div>
-
-# What broke, and what it taught us
-
-| What happened | Cause | What we changed |
-| --- | --- | --- |
-| Job 3226 failed | unquoted env var with a space in the path | quote every export |
-| Job 3227 failed | `COURSE_REPOSITORY` lost when the script was re-synced | declare it inside each `.sbatch` |
-| Job 3228 failed | `vocab_size 471` vs 472 expected | read it from the vocabulary, never guess |
-| Jobs 3229 / 3230 failed | notebook asserted `vocabulary[0] == '⿰'` and that both directions must agree | assert facts, not wishes: `vocabulary[0]` is `α` |
-| Week 7 run crashed | `lengths` tensor built on CPU, mask on GPU | fixed; the CPU test could not catch it |
-| Ablation report crashed | key ordering assumed `l2r~bidirectional` | sort the pair before keying |
-| `test/ids_exp.txt` looked valid | it is a byte-identical **prefix**, truncated to 88,937 lines | pin the canonical path and hash |
-
-<div class="callout">
-
-The IDS confusion is the best example. We first concluded "there is nothing to merge". Measurement showed the shipped dictionary **is** the CJKVI + YiBai merge, with CJKVI authoritative. The lesson is the same in every row: check the artifact, not the story around it.
-
-</div>
-
-<!--
-15:30-16:30 if kept. This is the slide that buys credibility. Pick two rows, not all seven.
--->
 
 ---
 layout: default
 class: plan
+
 ---
 
 <div class="eyebrow">// Plan · Weeks 9–11</div>
@@ -555,7 +528,7 @@ class: plan
 
 - **Week 9:** box-to-line assignment module, validated on synthetic pages, then real data.
 - **Week 10:** DP alignment verified against a hand-computed toy example.
-- **Week 11:** confidence-weighted alignment plus the binary-flag baseline, on our subset.
+- **Week 11:** confidence-weighted alignment plus the binary-flag baseline, on the team's full assigned subset.
 
 </div>
 <div class="card">
@@ -570,12 +543,14 @@ class: plan
 </div>
 
 <!--
-16:30-18:00 if kept. Keep it to three sentences: box-to-line, DP, weighted. The final rubric names CER, coverage and precision/recall by confidence band, so say those.
+14:00-14:40. Keep it to three sentences: box-to-line, DP, weighted. The final rubric names CER, coverage and precision/recall by confidence band, so say those.
 -->
+
 
 ---
 layout: end
 class: closing
+
 ---
 
 <div class="eyebrow">// Takeaway</div>
@@ -606,5 +581,66 @@ class: closing
 <div class="thanks">Thank you · questions</div>
 
 <!--
-End on the two-column honesty slide. If asked "what is your recognition accuracy", the answer is: not measurable yet, and here is exactly what would make it measurable (Weeks 9-11).
+14:40-15:00. End on the two-column honesty slide. If asked "what is your recognition accuracy", the answer is: not measurable yet, and here is exactly what would make it measurable (Weeks 9-11).
 -->
+
+---
+
+<div class="eyebrow">// Appendix · How the work is organised</div>
+
+# Two roots, one rule
+
+<div class="cols">
+<div>
+
+| Where | What lives there |
+| --- | --- |
+| `/home/projectg4/alternativ` | code, scripts, tests, notebooks, small reports |
+| `/data/projectg4/alternativ/lab-exercise` | datasets, models, weights, predictions, logs |
+| `/data/shared/project2026` | course data, **read-only** |
+
+</div>
+<div class="card">
+
+### Why it matters
+
+- `/home` is 100% full: generated data must never land there.
+- Weights, predictions and private configuration never enter Git.
+- Every artifact in this talk is traceable to a Slurm job and a path.
+
+<div class="mono small">git status → clean, always</div>
+
+</div>
+</div>
+
+<!--
+Appendix. Use only if asked how the work is organised.
+-->
+
+
+---
+
+<div class="eyebrow">// Appendix · Honest failures</div>
+
+# What broke, and what it taught us
+
+| What happened | Cause | What we changed |
+| --- | --- | --- |
+| Job 3226 failed | unquoted env var with a space in the path | quote every export |
+| Job 3227 failed | `COURSE_REPOSITORY` lost when the script was re-synced | declare it inside each `.sbatch` |
+| Job 3228 failed | `vocab_size 471` vs 472 expected | read it from the vocabulary, never guess |
+| Jobs 3229 / 3230 failed | notebook asserted `vocabulary[0] == '⿰'` and that both directions must agree | assert facts, not wishes: `vocabulary[0]` is `α` |
+| Week 7 run crashed | `lengths` tensor built on CPU, mask on GPU | fixed; the CPU test could not catch it |
+| Ablation report crashed | key ordering assumed `l2r~bidirectional` | sort the pair before keying |
+| `test/ids_exp.txt` looked valid | it is a byte-identical **prefix**, truncated to 88,937 lines | pin the canonical path and hash |
+
+<div class="callout">
+
+The IDS confusion is the best example. We first concluded "there is nothing to merge". Measurement showed the shipped dictionary **is** the CJKVI + YiBai merge, with CJKVI authoritative. The lesson is the same in every row: check the artifact, not the story around it.
+
+</div>
+
+<!--
+Appendix. Use only if asked what went wrong. Pick two rows, not all seven.
+-->
+
