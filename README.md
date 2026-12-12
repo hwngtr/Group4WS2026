@@ -1,55 +1,50 @@
-# Group 4 — Nôm OCR Alternative Rebuild (WS 2026)
+# Group 4 Nôm OCR rebuild, WS 2026
 
-Clean from-scratch rebuild of Weeks 1–7 (leading into the Week 8 Midterm), built inside
-`/home/projectg4/alternativ` without modifying Group 4's original `nom-ocr-project` baseline.
+This repository rebuilds Weeks 1 to 7 of the Nôm OCR course: detection, IDS recognition and bidirectional decoding. It lives at `/home/projectg4/alternativ` and leaves the group's earlier `nom-ocr-project` untouched.
+
+GitHub: https://github.com/hwngtr/Group4WS2026 (private, shared with the teaching staff).
 
 ## Layout
 
-Code and data live in different places, as the course workspace rules require: everything
-written by hand is under `/home`, and everything produced by a run is under `/data`.
+The course rules split code from data. Hand-written code stays under `/home`. Run outputs stay under `/data`.
 
 ```text
-/home/projectg4/alternativ/          # this repository: code, scripts, tests, reports
-├── configs/                         # example/template configuration only
-├── notebooks/                       # executed notebooks (deliverables)
-├── src/nom_ocr_alt/                 # detection, distances, crops, ids, decoding, recognizer inspection
+/home/projectg4/alternativ/          # this repository
+├── configs/                         # example configuration only
+├── notebooks/                       # executed notebooks
+├── src/nom_ocr_alt/                 # detection, distances, crops, ids, decoding
 ├── tests/
-├── scripts/                         # CLI entry points and Slurm job scripts
-├── slides/                          # Slidev decks: midterm talk and weekly progress
-└── reports/                         # small text/JSON results, per week
+├── scripts/                         # command line entry points and Slurm scripts
+├── slides/                          # Slidev decks for the midterm and the weekly progress slides
+└── reports/                         # small text and JSON results, by week
 
 /data/projectg4/alternativ/lab-exercise/    # LAB_WORKSPACE
-├── datasets/                        # MTH, Nakagawa, NomNaOCR boxes, recognition crops
-├── models/                          # Week 3/4 weights, recognizer checkpoint, nom-ids clone
-├── metrics/                         # COCO metrics, IDS coverage and dictionary provenance
-├── predictions/                     # detector label trees, Week 5 page, Week 6 logits
-└── logs/                            # Slurm stdout/stderr
+├── datasets/                        # MTH, Nakagawa and NomNaOCR views, recognition crops
+├── models/                          # detector weights, recognizer checkpoint, nom-ids clone
+├── metrics/                         # COCO metrics, IDS coverage, dictionary provenance
+├── predictions/                     # Week 4 handoff, Week 5 page, Week 6 logits, Week 7 decoding
+└── logs/                            # Slurm stdout and stderr
 ```
 
-Nothing under `lab-exercise/` is committed: `.gitignore` excludes `datasets/`, `models/`,
-`predictions/`, `private_configs/`, checkpoints, weights and images. The private resolved
-configuration lives in `/data/projectg4/alternativ/private_configs/recognition.yaml` and is
-never committed.
+`.gitignore` excludes `datasets/`, `models/`, `predictions/`, `logs/`, `metrics/`, checkpoints, weights, images and `private_configs/`. The resolved recognizer configuration is `/data/projectg4/alternativ/private_configs/recognition.yaml` (mode 600). It is never committed.
 
-## Weekly Progress
+## Progress by week
 
-| Week | Topic | Status | Key Artifact / Benchmark |
-| --- | --- | --- | --- |
-| 1 | Orientation & 5-page sample | Done | Slurm job `2911`, 5 verified triplets + overlays in `reports/week01/` |
-| 2 | Foundations: EDA & Edit Distance | Done | `src/nom_ocr_alt/distances.py` (5/5 tests), Slurm job `2929`, `reports/week02/eda_audit.json` |
-| 3 | Detection I: MTH1200/1000 baseline + ablations | Done | Job `3216` (20 epochs, imgsz 1280, batch 4, 10GB MIG slice); MTH1000 test P=0.9824/R=0.9449/mAP50=0.9617/mAP50–95=0.6749 vs COCO 0.2251/0.0482/0.0106/0.0041 (job `3217`) |
-| 4 | Detection II: Nakagawa fine-tune & external eval | Done | Job `3218` fine-tune; Nakagawa test mAP50=0.9940/mAP50–95=0.8707; NomNaOCR-86 mAP50–95 0.6467→0.7826 (jobs `3219`/`3221`); labels-only handoff 2,953 pages / 467,276 boxes (job `3224`) |
-| 5 | Recognition I: Expanded IDS & crop export | Done | CPU audit over 2,953 pages: 460,432 characters, 98.44% IDS coverage, 100% of ideographs, 7,205 OOV hits all markers/PUA; job `3234` proves the shipped dictionary is already CJKVI+YiBai merged (CJKVI wins 88,937/88,937; the merge adds 9 ExtG characters / 94 positions); job `3225` one-page detector (97 boxes); 97 crops + manifest; 5 zi.tools rows |
-| 6 | Recognition II: LitBTTR logits inspection | Done | Job `3232`: checkpoint `fefcd077…` (79,784,922 B), vocab 469 (+PAD/SOS/EOS = 472); 97 boxes × 2 directions = 194 top-5 records; L2R first token is an operator on 76/97 boxes, R2L on 0/97 |
-| 7 | Recognition III: Bidirectional decoding & ablation | Done | Jobs `3237`/`3243`/`3246`: all 8 lab fixtures exact; 467,276 boxes over 2,953 pages decoded in 36 min (215 boxes/s); candidates 80.22% unique / 10.53% ambiguous / 9.25% unmatched, 67.64% direction agreement; encoder-cached logits verified to 2.9e-6 against the documented runtime; bidirectional agrees with beam 42/50 vs 39 (l2r) and 38 (r2l) |
+| Week | Work | Result |
+| --- | --- | --- |
+| 1 | Orientation | 5 verified page triplets and overlays (job 2911) |
+| 2 | EDA and edit distance | 2,953 pages audited, with Hamming, Levenshtein, OSA, LCS and CER (job 2929) |
+| 3 | Detection on MTH | mAP50 0.9617 and mAP50-95 0.6749 on the MTH1000 test set (jobs 3216, 3217) |
+| 4 | Fine-tune on Nôm | Nakagawa test mAP50 0.9940 and mAP50-95 0.8707, 86-page set 0.7826, 467,276 boxes handed off (jobs 3218, 3219, 3221, 3224) |
+| 5 | IDS and crops | 98.44% IDS coverage, 100% of ideographs, 97 crops with manifests (jobs 3225, 3233, 3234) |
+| 6 | Recognizer logits | 194 top-5 records. L2R picks an operator on 76 of 97 boxes, R2L on 0 (job 3232) |
+| 7 | Bidirectional decoding | 467,276 boxes in 36 minutes, 80.22% single candidate, beam agreement 42 of 50 (jobs 3243, 3246) |
 
-## Reproducing a week
+## Reproduce a week
 
-Each Slurm script under `scripts/` is self-contained: it exports `LAB_WORKSPACE`,
-`COURSE_REPOSITORY` and `ALT_REPO`, puts the course and project sources on `PYTHONPATH`, and
-uses the shared course virtualenv. Submit with `sbatch scripts/<job>.sbatch`.
+Each Slurm script in `scripts/` exports `LAB_WORKSPACE`, `COURSE_REPOSITORY` and `ALT_REPO`, adds both source trees to `PYTHONPATH`, and uses the shared course virtualenv. Submit one with `sbatch scripts/<job>.sbatch`.
 
-Verification commands:
+Run the tests with:
 
 ```bash
 cd /home/projectg4/alternativ
@@ -57,15 +52,12 @@ COURSE_REPOSITORY=/data/projectg4/project-ws2026-week6 PYTHONPATH=src:$COURSE_RE
   /data/projectg4/project-ws2026-week6/.venv/bin/python -m pytest tests -q
 ```
 
-## Deliberate omissions
+## Slides
 
-Weeks 3–4 runs used `plots=False`. Week 5 exports one page of crops rather than the whole
-467k-box handoff, because a full crop tree would consume the shared disk for no gain in
-evidence; the exporter runs on any page tree and the omission is recorded in the Week 5 note.
-The Week 4 handoff keeps its detector overlays (`predictions/week04-nomnaocr/images/`, 257 MB for 2,953 pages) because the lab data contract lists them beside the labels and manifest; they are rendered from the label tree by `scripts/week04_render_overlays.py` in a CPU job, not by rerunning the detector. Smaller demo runs such as `week05-one-page` keep labels only.
+Two Slidev decks live in `slides/`. `midterm/` holds the Week 8 talk. `progress/` holds the weekly progress slides. Each deck has its own `package.json`. Run `pnpm install` and then `pnpm dev` inside the deck directory.
 
-We also do not re-merge the IDS sources. The lecturer's `ids_exp.txt` is already the
-CJKVI-authoritative + YiBai-fallback merge, and Week 5 forbids redoing it; `scripts/week05_merge_provenance.py`
-records the evidence (88,937/88,937 shared characters agree with a CJKVI-only expansion, and the
-merge contributes 9 Extension G characters across 94 corpus positions). The pinned CJKVI source
-under `datasets/ids-sources/` exists only for that comparison and is never a recognizer input.
+## What we leave out
+
+- The Week 5 crop export covers one page, not the full 467,276-box tree. A full tree would fill the shared disk and would not add evidence. The exporter runs on any page tree.
+- Smaller demo detector runs keep labels only. The canonical Week 4 handoff keeps its overlays, 2,953 images rendered from the label tree by `scripts/week04_render_overlays.py`.
+- We do not merge the IDS sources again. The lecturer's `ids_exp.txt` already merges CJKVI (authoritative) with YiBai (fallback only). `scripts/week05_merge_provenance.py` records the evidence: all 88,937 shared characters match a CJKVI-only expansion, and the merge adds 9 Extension G characters across 94 corpus positions.
