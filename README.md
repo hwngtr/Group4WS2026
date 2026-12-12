@@ -62,7 +62,7 @@ COURSE_REPOSITORY=/data/projectg4/project-ws2026-week6 PYTHONPATH=src:$COURSE_RE
 Weeks 3–4 runs used `plots=False`. Week 5 exports one page of crops rather than the whole
 467k-box handoff, because a full crop tree would consume the shared disk for no gain in
 evidence; the exporter runs on any page tree and the omission is recorded in the Week 5 note.
-Detector overlay images in `predictions/<run>/images/` are not kept for the same reason.
+The Week 4 handoff keeps its detector overlays (`predictions/week04-nomnaocr/images/`, 257 MB for 2,953 pages) because the lab data contract lists them beside the labels and manifest; they are rendered from the label tree by `scripts/week04_render_overlays.py` in a CPU job, not by rerunning the detector. Smaller demo runs such as `week05-one-page` keep labels only.
 
 We also do not re-merge the IDS sources. The lecturer's `ids_exp.txt` is already the
 CJKVI-authoritative + YiBai-fallback merge, and Week 5 forbids redoing it; `scripts/week05_merge_provenance.py`
