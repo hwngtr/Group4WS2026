@@ -1,0 +1,168 @@
+{
+  "source_manifest": "/data/projectg4/alternativ/lab-exercise/datasets/week03-source-sample/manifest.json",
+  "seed": 2026,
+  "counts": {
+    "train": 18,
+    "val": 2,
+    "test": 4
+  },
+  "entries": [
+    {
+      "image": "GL_1056_5_12.jpg",
+      "raw_label": "GL_1056_5_12.txt",
+      "split": "train",
+      "boxes": 228
+    },
+    {
+      "image": "GL_1260_5_3.jpg",
+      "raw_label": "GL_1260_5_3.txt",
+      "split": "train",
+      "boxes": 511
+    },
+    {
+      "image": "GL_1454_1_9.jpg",
+      "raw_label": "GL_1454_1_9.txt",
+      "split": "train",
+      "boxes": 351
+    },
+    {
+      "image": "GL_166_2_5.jpg",
+      "raw_label": "GL_166_2_5.txt",
+      "split": "test",
+      "boxes": 308
+    },
+    {
+      "image": "GL_924_2_5.jpg",
+      "raw_label": "GL_924_2_5.txt",
+      "split": "train",
+      "boxes": 341
+    },
+    {
+      "image": "JX_245_2_128.jpg",
+      "raw_label": "JX_245_2_128.txt",
+      "split": "train",
+      "boxes": 66
+    },
+    {
+      "image": "JX_245_2_19.jpg",
+      "raw_label": "JX_245_2_19.txt",
+      "split": "train",
+      "boxes": 120
+    },
+    {
+      "image": "JX_260_1_141.jpg",
+      "raw_label": "JX_260_1_141.txt",
+      "split": "val",
+      "boxes": 160
+    },
+    {
+      "image": "JX_260_1_172.jpg",
+      "raw_label": "JX_260_1_172.txt",
+      "split": "train",
+      "boxes": 150
+    },
+    {
+      "image": "JX_260_1_204.jpg",
+      "raw_label": "JX_260_1_204.txt",
+      "split": "train",
+      "boxes": 160
+    },
+    {
+      "image": "JX_260_1_217.jpg",
+      "raw_label": "JX_260_1_217.txt",
+      "split": "test",
+      "boxes": 154
+    },
+    {
+      "image": "JX_260_1_229.jpg",
+      "raw_label": "JX_260_1_229.txt",
+      "split": "train",
+      "boxes": 156
+    },
+    {
+      "image": "QL_10_477.jpg",
+      "raw_label": "QL_10_477.txt",
+      "split": "train",
+      "boxes": 301
+    },
+    {
+      "image": "QL_13_634.jpg",
+      "raw_label": "QL_13_634.txt",
+      "split": "train",
+      "boxes": 536
+    },
+    {
+      "image": "QL_24_406.jpg",
+      "raw_label": "QL_24_406.txt",
+      "split": "train",
+      "boxes": 205
+    },
+    {
+      "image": "QL_25_234.jpg",
+      "raw_label": "QL_25_234.txt",
+      "split": "train",
+      "boxes": 202
+    },
+    {
+      "image": "QL_26_267.jpg",
+      "raw_label": "QL_26_267.txt",
+      "split": "test",
+      "boxes": 329
+    },
+    {
+      "image": "QL_26_469.jpg",
+      "raw_label": "QL_26_469.txt",
+      "split": "train",
+      "boxes": 229
+    },
+    {
+      "image": "QL_26_522.jpg",
+      "raw_label": "QL_26_522.txt",
+      "split": "train",
+      "boxes": 378
+    },
+    {
+      "image": "QL_8_164.jpg",
+      "raw_label": "QL_8_164.txt",
+      "split": "train",
+      "boxes": 44
+    },
+    {
+      "image": "YB_23_711.jpg",
+      "raw_label": "YB_23_711.txt",
+      "split": "train",
+      "boxes": 334
+    },
+    {
+      "image": "YB_25_319.jpg",
+      "raw_label": "YB_25_319.txt",
+      "split": "test",
+      "boxes": 345
+    },
+    {
+      "image": "YB_25_474.jpg",
+      "raw_label": "YB_25_474.txt",
+      "split": "train",
+      "boxes": 209
+    },
+    {
+      "image": "YB_28_779.jpg",
+      "raw_label": "YB_28_779.txt",
+      "split": "val",
+      "boxes": 289
+    }
+  ],
+  "manual_first_box": {
+    "image": "GL_1056_5_12.jpg",
+    "raw_row": "\u7d93 2068.0 1533.0 2261.0 1693.0",
+    "width": 6000,
+    "height": 3900,
+    "converted": [
+      0,
+      0.36075,
+      0.41359,
+      0.032167,
+      0.041026
+    ]
+  }
+}

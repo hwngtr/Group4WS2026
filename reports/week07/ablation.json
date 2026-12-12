@@ -1,0 +1,40 @@
+{
+  "kind": "week07-ablation",
+  "version": 1,
+  "page": "DVSKTT-1 Quyen thu/DVSKTT_thu_VI_10a",
+  "boxes": 97,
+  "settings": {
+    "batch_size": 128,
+    "max_length": 63,
+    "beam_limit": 50,
+    "beam_size": 10
+  },
+  "agreement": {
+    "l2r~r2l": 66,
+    "bidirectional~l2r": 81,
+    "bidirectional~r2l": 82
+  },
+  "direction_disagreement": 31,
+  "bidirectional_choice_when_directions_differ": {
+    "r2l": 16,
+    "l2r": 15
+  },
+  "beam_sample": 50,
+  "beam_agreement": {
+    "l2r": 39,
+    "r2l": 38,
+    "bidirectional": 42
+  },
+  "unmatched": {
+    "l2r": 9,
+    "r2l": 5,
+    "bidirectional": 4
+  },
+  "mean_tokens": {
+    "l2r": 5.072164948453608,
+    "r2l": 5.020618556701031,
+    "bidirectional": 5.164948453608248
+  },
+  "decode_seconds": 1.0269070430658758,
+  "beam_seconds": 7.7419855911284685
+}

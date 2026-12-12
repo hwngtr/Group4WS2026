@@ -1,0 +1,87 @@
+{
+  "kind": "zi-tools-manual-checks",
+  "version": 2,
+  "page_id": "DVSKTT-1 Quyen thu/DVSKTT_thu_VI_10a",
+  "method": "Five covered characters taken from the selected page's line transcriptions, in first-appearance order. Our form is the course expanded IDS from ids_exp.txt; the zi.tools form is the first glyph-region IDS key of the character in the yi.ies.ies tree returned by the public API, opened manually at zi.tools_url. Differences are recorded, never used to change the course dictionary.",
+  "source": "https://zi.tools/api/zi/<char> (field yi.ies.ies); manual page https://zi.tools/zi/<char>",
+  "checks": [
+    {
+      "character": "洪",
+      "codepoint": "U+6D2A",
+      "our_expanded": "⿰氵⿱⿱⿻十丨一八",
+      "our_tokens": 9,
+      "zi_tools_glyph_ids": "⿰⿱小小⿱从⿻[_x]几一",
+      "zi_variants": [
+        "⿰⿱小小⿱从⿻[_x]几一",
+        "⿰⿱小小⿱从凡",
+        "⿰冫⿱㐀八"
+      ],
+      "zi_variant_count": 14,
+      "zi_tools_url": "https://zi.tools/zi/洪",
+      "glyph_form_uses_region_markers": true,
+      "same": false
+    },
+    {
+      "character": "福",
+      "codepoint": "U+798F",
+      "our_expanded": "⿰礻⿱⿱一口田",
+      "our_tokens": 7,
+      "zi_tools_glyph_ids": "⿰⿱丶不㧂",
+      "zi_variants": [
+        "⿰⿱丶不㧂",
+        "⿰⿱亠方𲰸",
+        "⿰⿱亠𬺰⿱⺈甶"
+      ],
+      "zi_variant_count": 35,
+      "zi_tools_url": "https://zi.tools/zi/福",
+      "glyph_form_uses_region_markers": false,
+      "same": false
+    },
+    {
+      "character": "寳",
+      "codepoint": "U+5BF3",
+      "our_expanded": "⿳宀⿰⿱一⿱十一⿱𠂊小⿱目八",
+      "our_tokens": 14,
+      "zi_tools_glyph_ids": "⿳宀⿰王厼貝",
+      "zi_variants": [
+        "⿳宀⿰王厼貝"
+      ],
+      "zi_variant_count": 1,
+      "zi_tools_url": "https://zi.tools/zi/寳",
+      "glyph_form_uses_region_markers": false,
+      "same": false
+    },
+    {
+      "character": "莫",
+      "codepoint": "U+83AB",
+      "our_expanded": "⿱⿻十丨⿱日⿻一人",
+      "our_tokens": 9,
+      "zi_tools_glyph_ids": "⿱⺈㫒",
+      "zi_variants": [
+        "⿱⺈㫒",
+        "⿱䒑旲",
+        "⿱䒑昗"
+      ],
+      "zi_variant_count": 28,
+      "zi_tools_url": "https://zi.tools/zi/莫",
+      "glyph_form_uses_region_markers": false,
+      "same": false
+    },
+    {
+      "character": "五",
+      "codepoint": "U+4E94",
+      "our_expanded": "⿱一𫝀",
+      "our_tokens": 3,
+      "zi_tools_glyph_ids": "⿱一七",
+      "zi_variants": [
+        "⿱一七",
+        "⿱一龶",
+        "⿱乂丶"
+      ],
+      "zi_variant_count": 9,
+      "zi_tools_url": "https://zi.tools/zi/五",
+      "glyph_form_uses_region_markers": false,
+      "same": false
+    }
+  ]
+}

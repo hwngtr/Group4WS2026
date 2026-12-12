@@ -1,0 +1,23 @@
+@import "../midterm/style.css";
+
+.week .metric-row {
+  margin: 0.55rem 0 0.75rem;
+}
+
+.week .cols {
+  gap: 1.2rem;
+}
+
+.week h3 {
+  font-size: 0.7rem;
+}
+
+.week li,
+.week p {
+  font-size: 0.72rem;
+  line-height: 1.42;
+}
+
+.week table {
+  font-size: 0.64rem;
+}

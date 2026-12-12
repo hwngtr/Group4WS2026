@@ -1,0 +1,188 @@
+{
+  "environment": {
+    "checkpoint": "/data/projectg4/alternativ/lab-exercise/models/recognizer/litbttr.ckpt",
+    "checkpoint_bytes": 79784922,
+    "checkpoint_sha256": "fefcd077e18e59fbc15bbd864bf0cdaf8410139afe1dde00098448d4434e8996",
+    "vocabulary": "/data/projectg4/project-ws2026-week6/nom-ids/vocab_ids.txt",
+    "vocabulary_size": 469,
+    "checkpoint_vocabulary_size": 472,
+    "sos_idx": 1,
+    "eos_idx": 2,
+    "pad_idx": 0,
+    "preprocessing": {
+      "image_size": 128,
+      "expand_ratio": 1.2,
+      "invert": true
+    },
+    "device": "cuda:0",
+    "batch_size": 32,
+    "prefix_ltr": [
+      1
+    ],
+    "prefix_rtl": [
+      2
+    ]
+  },
+  "references": [
+    {
+      "reference": "chinese",
+      "input": "明",
+      "direction": "ltr",
+      "prefix": [
+        1
+      ],
+      "top": [
+        {
+          "token_id": 27,
+          "token": "⿰",
+          "logit": 17.27863311767578,
+          "probability": 0.9988276282601875
+        },
+        {
+          "token_id": 28,
+          "token": "⿱",
+          "logit": 10.12828254699707,
+          "probability": 0.000783669149254851
+        },
+        {
+          "token_id": 195,
+          "token": "日",
+          "logit": 7.673295974731445,
+          "probability": 6.728924085966853e-05
+        },
+        {
+          "token_id": 32,
+          "token": "⿵",
+          "logit": 7.403435707092285,
+          "probability": 5.137440482711504e-05
+        },
+        {
+          "token_id": 200,
+          "token": "月",
+          "logit": 7.1863017082214355,
+          "probability": 4.1347257243543066e-05
+        }
+      ]
+    },
+    {
+      "reference": "chinese",
+      "input": "明",
+      "direction": "rtl",
+      "prefix": [
+        2
+      ],
+      "top": [
+        {
+          "token_id": 200,
+          "token": "月",
+          "logit": 16.98615264892578,
+          "probability": 0.9993663414292223
+        },
+        {
+          "token_id": 356,
+          "token": "𠃛",
+          "logit": 8.86666488647461,
+          "probability": 0.0002974924766504129
+        },
+        {
+          "token_id": 248,
+          "token": "目",
+          "logit": 8.101818084716797,
+          "probability": 0.00013845455296449723
+        },
+        {
+          "token_id": 196,
+          "token": "曰",
+          "logit": 6.369934558868408,
+          "probability": 2.4499644530584273e-05
+        },
+        {
+          "token_id": 118,
+          "token": "円",
+          "logit": 6.357433319091797,
+          "probability": 2.4195275061641647e-05
+        }
+      ]
+    },
+    {
+      "reference": "nom-detector-crop",
+      "input": "box 0",
+      "direction": "ltr",
+      "prefix": [
+        1
+      ],
+      "top": [
+        {
+          "token_id": 28,
+          "token": "⿱",
+          "logit": 19.916213989257812,
+          "probability": 0.9999338303347255
+        },
+        {
+          "token_id": 27,
+          "token": "⿰",
+          "logit": 10.019706726074219,
+          "probability": 5.034690375959736e-05
+        },
+        {
+          "token_id": 62,
+          "token": "㔾",
+          "logit": 7.602017879486084,
+          "probability": 4.487286949882078e-06
+        },
+        {
+          "token_id": 35,
+          "token": "⿸",
+          "logit": 6.682846546173096,
+          "probability": 1.7897517856896198e-06
+        },
+        {
+          "token_id": 30,
+          "token": "⿳",
+          "logit": 6.3730950355529785,
+          "probability": 1.3130142291686525e-06
+        }
+      ]
+    },
+    {
+      "reference": "nom-detector-crop",
+      "input": "box 0",
+      "direction": "rtl",
+      "prefix": [
+        2
+      ],
+      "top": [
+        {
+          "token_id": 62,
+          "token": "㔾",
+          "logit": 15.441805839538574,
+          "probability": 0.9977302860012853
+        },
+        {
+          "token_id": 169,
+          "token": "巳",
+          "logit": 8.397331237792969,
+          "probability": 0.0008702353240740513
+        },
+        {
+          "token_id": 182,
+          "token": "心",
+          "logit": 7.08507776260376,
+          "probability": 0.0002342784083314858
+        },
+        {
+          "token_id": 97,
+          "token": "乚",
+          "logit": 6.902754783630371,
+          "probability": 0.00019523172928815713
+        },
+        {
+          "token_id": 101,
+          "token": "也",
+          "logit": 6.6081156730651855,
+          "probability": 0.0001454086563104605
+        }
+      ]
+    }
+  ]
+}

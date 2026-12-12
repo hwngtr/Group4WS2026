@@ -1,0 +1,199 @@
+{
+  "kind": "week07-recognition",
+  "version": 1,
+  "resources": {
+    "recognizer_checkpoint": "/data/projectg4/alternativ/lab-exercise/models/recognizer/litbttr.ckpt",
+    "checkpoint_sha256": "fefcd077e18e59fbc15bbd864bf0cdaf8410139afe1dde00098448d4434e8996",
+    "vocabulary": "/data/projectg4/project-ws2026-week6/nom-ids/vocab_ids.txt",
+    "vocabulary_sha256": "2e71480db4467ce907375f18219c3d2672c6cb1a8066760206fb17dcbc328453",
+    "expanded_ids": "/data/projectg4/project-ws2026-week6/nom-ids/ids_exp.txt",
+    "expanded_ids_sha256": "9097ebdc17fc684c77b7a4c411afe28a7035671aa3eae7c91d0881753e2c37a0",
+    "expanded_entries": 102409,
+    "detector_labels": "/data/projectg4/alternativ/lab-exercise/predictions/week05-one-page/labels",
+    "images": "/data/shared/project2026/nomnaocr/images",
+    "manifest": "/data/projectg4/alternativ/lab-exercise/predictions/week05-one-page/manifest.json",
+    "config": "/data/projectg4/alternativ/private_configs/recognition.yaml"
+  },
+  "settings": {
+    "max_length": 63,
+    "alpha": 1.0,
+    "batch_size": 32
+  },
+  "output_jsonl": "/data/projectg4/alternativ/lab-exercise/predictions/week07-recognition/one-page.jsonl",
+  "output_jsonl_bytes": 65085,
+  "pages_total": 1,
+  "pages_with_boxes": 1,
+  "pages_without_boxes": [],
+  "boxes_total": 97,
+  "direction_wins": {
+    "l2r": 61,
+    "r2l": 36
+  },
+  "direction_token_agreement": 66,
+  "unique_winning_sequences": 62,
+  "unique_decoded_ids": 62,
+  "unmatched": 4,
+  "ambiguous": 16,
+  "unique_candidate": 77,
+  "max_length_capped": {
+    "l2r": 0,
+    "r2l": 0
+  },
+  "mean_tokens": {
+    "l2r": 5.072164948453608,
+    "r2l": 5.020618556701031
+  },
+  "top_decoded_ids": [
+    {
+      "ids": "年",
+      "count": 6,
+      "candidates": [
+        "年"
+      ]
+    },
+    {
+      "ids": "十",
+      "count": 5,
+      "candidates": [
+        "十"
+      ]
+    },
+    {
+      "ids": "⿱一一",
+      "count": 4,
+      "candidates": [
+        "二",
+        "𠄞",
+        "𠄟",
+        "𠄠"
+      ]
+    },
+    {
+      "ids": "⿰氵⿱⿱人一口",
+      "count": 3,
+      "candidates": [
+        "洽"
+      ]
+    },
+    {
+      "ids": "九",
+      "count": 3,
+      "candidates": [
+        "九"
+      ]
+    },
+    {
+      "ids": "八",
+      "count": 3,
+      "candidates": [
+        "八"
+      ]
+    },
+    {
+      "ids": "⿱⿱丷⿻⿱一一人㔾",
+      "count": 2,
+      "candidates": [
+        "卷"
+      ]
+    },
+    {
+      "ids": "⿱⿻十丨⿱日⿻一人",
+      "count": 2,
+      "candidates": [
+        "莫"
+      ]
+    },
+    {
+      "ids": "⿱丶②",
+      "count": 2,
+      "candidates": [
+        "之"
+      ]
+    },
+    {
+      "ids": "⿱⿻十丨戊",
+      "count": 2,
+      "candidates": [
+        "茂"
+      ]
+    },
+    {
+      "ids": "⿱⺌⿱一⿰丿乚",
+      "count": 2,
+      "candidates": [
+        "光"
+      ]
+    },
+    {
+      "ids": "",
+      "count": 2,
+      "candidates": []
+    },
+    {
+      "ids": "⿰礻⿱⿱一口田",
+      "count": 2,
+      "candidates": [
+        "福"
+      ]
+    },
+    {
+      "ids": "⿱⿱⿱⿱丶一丷冖巾",
+      "count": 2,
+      "candidates": [
+        "帝"
+      ]
+    },
+    {
+      "ids": "⿱白⿱一⿱十一",
+      "count": 2,
+      "candidates": [
+        "皇"
+      ]
+    },
+    {
+      "ids": "⿻㇀乚",
+      "count": 2,
+      "candidates": [
+        "七"
+      ]
+    },
+    {
+      "ids": "⿱⿱丶一八",
+      "count": 2,
+      "candidates": [
+        "六",
+        "六"
+      ]
+    },
+    {
+      "ids": "⿱世木",
+      "count": 2,
+      "candidates": [
+        "枼"
+      ]
+    },
+    {
+      "ids": "⿸③⿱十一",
+      "count": 2,
+      "candidates": [
+        "在",
+        "𡉈"
+      ]
+    },
+    {
+      "ids": "⿰亻⿱⿱⿱丶一丷一",
+      "count": 2,
+      "candidates": [
+        "位"
+      ]
+    }
+  ],
+  "elapsed_seconds": 3.1479535838589072,
+  "boxes_per_second": 30.813669076115445,
+  "pages": [
+    {
+      "page_id": "DVSKTT-1 Quyen thu/DVSKTT_thu_VI_10a",
+      "boxes": 97
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "slurm_job_id": "2929",
+  "full_root": "/data/shared/project2026/nomnaocr",
+  "sample_root": "/data/projectg4/alternativ/lab-exercise/datasets/nomnaocr-sample",
+  "inventory": {
+    "images": {
+      "files": 2953,
+      "bytes": 257210120,
+      "formats": {
+        ".jpg": 2953
+      }
+    },
+    "line_labels": {
+      "files": 2953,
+      "bytes": 3184300,
+      "formats": {
+        ".txt": 2953
+      }
+    },
+    "detection_labels": {
+      "files": 2953,
+      "bytes": 18571768,
+      "formats": {
+        ".txt": 2953
+      }
+    }
+  },
+  "pairing": {
+    "complete_triplets": 2953,
+    "images_missing_line_labels": 0,
+    "images_missing_detection_labels": 0,
+    "orphan_label_files": 0
+  },
+  "line_labels": {
+    "valid_rows": 38613,
+    "malformed_rows": 0,
+    "transcribed_code_points": 460432,
+    "rows_with_question_mark": 482,
+    "question_mark_count": 803,
+    "malformed_examples": []
+  },
+  "detection_labels_reference": {
+    "valid_rows": 467444,
+    "malformed_rows": 549,
+    "pages_with_malformed_rows": 357,
+    "malformed_examples": [
+      [
+        "/data/shared/project2026/nomnaocr/detection_labels/DVSKTT-1 Quyen thu/DVSKTT_thu_II_2a.txt",
+        161,
+        "Detection box extends outside the normalized image bounds"
+      ],
+      [
+        "/data/shared/project2026/nomnaocr/detection_labels/DVSKTT-1 Quyen thu/DVSKTT_thu_I_1a.txt",
+        86,
+        "Detection box extends outside the normalized image bounds"
+      ],
+      [
+        "/data/shared/project2026/nomnaocr/detection_labels/DVSKTT-1 Quyen thu/DVSKTT_thu_I_4b.txt",
+        86,
+        "Detection box extends outside the normalized image bounds"
+      ],
+      [
+        "/data/shared/project2026/nomnaocr/detection_labels/DVSKTT-1 Quyen thu/DVSKTT_thu_I_5b.txt",
+        109,
+        "Detection box extends outside the normalized image bounds"
+      ],
+      [
+        "/data/shared/project2026/nomnaocr/detection_labels/DVSKTT-1 Quyen thu/DVSKTT_thu_I_5b.txt",
+        114,
+        "Detection box extends outside the normalized image bounds"
+      ]
+    ]
+  },
+  "box_vs_char_counts": {
+    "exact_count_pages": 593,
+    "total_pages": 2953,
+    "exact_count_pct": 20.08,
+    "median_diff": 2,
+    "min_diff": -20,
+    "max_diff": 135
+  },
+  "documents": {
+    "DVSKTT-1 Quyen thu": {
+      "pages": 105,
+      "lines": 1122,
+      "chars": 12512,
+      "boxes": 12794,
+      "exact_pages": 45,
+      "malformed_det_rows": 18
+    },
+    "DVSKTT-2 Ngoai ky toan thu": {
+      "pages": 178,
+      "lines": 2611,
+      "chars": 28569,
+      "boxes": 28703,
+      "exact_pages": 73,
+      "malformed_det_rows": 22
+    },
+    "DVSKTT-3 Ban ky toan thu": {
+      "pages": 932,
+      "lines": 11144,
+      "chars": 150267,
+      "boxes": 153163,
+      "exact_pages": 152,
+      "malformed_det_rows": 100
+    },
+    "DVSKTT-4 Ban ky thuc luc": {
+      "pages": 787,
+      "lines": 7912,
+      "chars": 122919,
+      "boxes": 125019,
+      "exact_pages": 116,
+      "malformed_det_rows": 145
+    },
+    "DVSKTT-5 Ban ky tuc bien": {
+      "pages": 448,
+      "lines": 4863,
+      "chars": 69494,
+      "boxes": 70428,
+      "exact_pages": 104,
+      "malformed_det_rows": 193
+    },
+    "Luc Van Tien": {
+      "pages": 104,
+      "lines": 2056,
+      "chars": 14421,
+      "boxes": 14458,
+      "exact_pages": 46,
+      "malformed_det_rows": 10
+    },
+    "Tale of Kieu 1866": {
+      "pages": 100,
+      "lines": 2391,
+      "chars": 16714,
+      "boxes": 16903,
+      "exact_pages": 23,
+      "malformed_det_rows": 11
+    },
+    "Tale of Kieu 1871": {
+      "pages": 136,
+      "lines": 3255,
+      "chars": 22749,
+      "boxes": 23008,
+      "exact_pages": 32,
+      "malformed_det_rows": 5
+    },
+    "Tale of Kieu 1872": {
+      "pages": 163,
+      "lines": 3259,
+      "chars": 22787,
+      "boxes": 23517,
+      "exact_pages": 2,
+      "malformed_det_rows": 45
+    }
+  },
+  "ocr_simulation": {
+    "reference": "陳太宗始命學士黎文休重修自趙武帝以下至",
+    "reference_len": 19,
+    "pivot_index": 9,
+    "rows": [
+      {
+        "scenario": "exact copy",
+        "hamming": 0,
+        "levenshtein": 0,
+        "cer": 0.0,
+        "norm_lev_sim": 1.0,
+        "osa": 0,
+        "lcs_dist": 0,
+        "lcs_sim": 1.0
+      },
+      {
+        "scenario": "substitution (recognizer confusion)",
+        "hamming": 1,
+        "levenshtein": 1,
+        "cer": 0.0526,
+        "norm_lev_sim": 0.9474,
+        "osa": 1,
+        "lcs_dist": 2,
+        "lcs_sim": 0.9474
+      },
+      {
+        "scenario": "deletion (missed character/box)",
+        "hamming": null,
+        "levenshtein": 1,
+        "cer": 0.0526,
+        "norm_lev_sim": 0.9474,
+        "osa": 1,
+        "lcs_dist": 1,
+        "lcs_sim": 0.973
+      },
+      {
+        "scenario": "insertion (duplicate/extra character)",
+        "hamming": null,
+        "levenshtein": 1,
+        "cer": 0.0526,
+        "norm_lev_sim": 0.95,
+        "osa": 1,
+        "lcs_dist": 1,
+        "lcs_sim": 0.9744
+      },
+      {
+        "scenario": "transposition (ordering error)",
+        "hamming": 2,
+        "levenshtein": 2,
+        "cer": 0.1053,
+        "norm_lev_sim": 0.8947,
+        "osa": 1,
+        "lcs_dist": 2,
+        "lcs_sim": 0.9474
+      }
+    ]
+  }
+}

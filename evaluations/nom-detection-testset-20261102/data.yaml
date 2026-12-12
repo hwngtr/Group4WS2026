@@ -1,6 +1,0 @@
-path: /data/projectg4/nom-ocr-project/evaluations/nom-detection-testset-20261102/dataset
-train: []
-val: []
-test: images
-nc: 1
-names: [character]

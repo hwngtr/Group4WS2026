@@ -1,0 +1,2 @@
+Validated 24 paired pages at /data/projectg4/alternativ/lab-exercise/datasets/mth-practice
+Splits: {'train': 18, 'val': 2, 'test': 4}
